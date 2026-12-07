@@ -1,0 +1,27 @@
+# python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# figure and table output: written under SSAFT_PANEL, which defaults to figures/ here
+figures/
+
+# datasets and run outputs are never committed — they live outside this repository and
+# are named by SSAFT_DATA and SSAFT_OUT (see README.md)
+*.h5ad
+*.npz
+*.zarr/
+data/
+outputs/
+
+# environment
+.venv/
+.env
+
+# backups
+*.bak
+*.bak_*
+*.orig
+
+# OS
+.DS_Store
