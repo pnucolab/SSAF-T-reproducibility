@@ -143,20 +143,14 @@ def judge(o, min_block):
         if len(gx) < MIN_GENES or len(gy) < MIN_GENES:
             rows.append({**row, "verdict": "untestable", "why": "too few own markers"}); continue
         sx, sy = o.score(gx), o.score(gy)
-        d = sx - sy
         ax_ = (o.cm == x) & (o.rf == x)
         ay_ = (o.cm == y) & (o.rf == y)
-        method, stat = None, None
-        if ax_.sum() >= min_block and ay_.sum() >= min_block:
-            dx, dy = float(np.median(d[ax_])), float(np.median(d[ay_]))
-            if dx > dy:
-                stat = (float(np.median(d[blk])) - dy) / (dx - dy)
-                method = "anchored position"
-        if method is None:
-            zx = (sx - sx.mean()) / (sx.std() or 1.0)
-            zy = (sy - sy.mean()) / (sy.std() or 1.0)
-            stat = float((zx[blk] > zy[blk]).mean())
-            method = "z fraction"
+        # conflict is scored one way only: standardise each label's marker score over all cells, then
+        # take the fraction of block cells whose cm-marker z exceeds its ref-marker z.
+        zx = (sx - sx.mean()) / (sx.std() or 1.0)
+        zy = (sy - sy.mean()) / (sy.std() or 1.0)
+        stat = float((zx[blk] > zy[blk]).mean())
+        method = "z fraction"
         v = "cellman" if stat >= P_HIT else "reference" if stat <= 1 - P_HIT else "undecided"
         rows.append({**row, "verdict": v, "stat": round(stat, 4), "method": method,
                      "n_genes": min(len(gx), len(gy)),

@@ -10,3 +10,7 @@ segmentation-free spatial pipeline and the `ssaft` package, and
 [**CeLLMan**](https://github.com/pnucolab/CeLLMan) is the agentic annotation component.
 Install `ssaft` from the SSAF-T repository before running anything here.
 
+The full CeLLMan benchmark across all organs can be reviewed interactively by downloading
+[`cellman_bench/cellman_benchmark.html`](cellman_bench/cellman_benchmark.html) and opening it
+in a browser (a single self-contained file, no server needed).
+
